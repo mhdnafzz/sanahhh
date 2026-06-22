@@ -1,0 +1,419 @@
+/* ============================
+   ROOT & RESET
+============================= */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --rose-gold: #c9956c;
+    --rose-light: #e8c4a0;
+    --rose-deep: #a0634a;
+    --blush: #f7d6d0;
+    --cream: #fdf3ec;
+    --dark-bg: #0d0509;
+    --dark-mid: #1a0c12;
+    --dark-card: rgba(30, 12, 22, 0.7);
+    --text-primary: #fdf3ec;
+    --text-soft: rgba(253, 243, 236, 0.75);
+    --glass-border: rgba(201, 149, 108, 0.25);
+    --glow-color: rgba(201, 149, 108, 0.35);
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: radial-gradient(ellipse at 30% 20%, #2a0c1a 0%, #0d0509 50%, #06020d 100%);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* ============================
+   CANVAS — PETALS
+============================= */
+#petalCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ============================
+   STARS
+============================= */
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff;
+    animation: twinkle var(--dur) ease-in-out infinite alternate;
+    opacity: 0;
+}
+
+@keyframes twinkle {
+    0%   { opacity: 0;   transform: scale(0.6); }
+    100% { opacity: var(--max-op); transform: scale(1.2); }
+}
+
+/* ============================
+   MAIN CONTAINER
+============================= */
+.container {
+    position: relative;
+    z-index: 10;
+    width: min(680px, 92vw);
+    padding: 56px 52px 60px;
+    background: var(--dark-card);
+    border: 1px solid var(--glass-border);
+    border-radius: 32px;
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    box-shadow:
+        0 0 0 1px rgba(201,149,108,0.08),
+        0 40px 80px rgba(0,0,0,0.7),
+        0 0 120px rgba(201,149,108,0.06) inset;
+    text-align: center;
+    animation: cardEntrance 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ============================
+   RING ICON
+============================= */
+.ring-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 32px;
+}
+
+.ring-icon {
+    font-size: 3.6rem;
+    display: inline-block;
+    animation: floatRing 3.2s ease-in-out infinite;
+    filter: drop-shadow(0 0 18px rgba(201,149,108,0.6));
+}
+
+.ring-glow {
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,149,108,0.25) 0%, transparent 70%);
+    animation: pulseGlow 2.6s ease-in-out infinite;
+}
+
+@keyframes floatRing {
+    0%, 100% { transform: translateY(0) rotate(-4deg); }
+    50%       { transform: translateY(-12px) rotate(4deg); }
+}
+
+@keyframes pulseGlow {
+    0%, 100% { transform: scale(1);   opacity: 0.6; }
+    50%       { transform: scale(1.4); opacity: 1;   }
+}
+
+/* ============================
+   TEXT BLOCK
+============================= */
+.text-block {
+    animation: fadeUp 1s 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.intro-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--rose-gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    opacity: 0.9;
+}
+
+.main-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--cream);
+    margin-bottom: 22px;
+    text-shadow: 0 0 40px rgba(201,149,108,0.2);
+}
+
+.main-heading em {
+    color: var(--rose-light);
+    font-style: italic;
+}
+
+.sub-text {
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: var(--text-soft);
+    line-height: 1.9;
+    margin-bottom: 28px;
+    letter-spacing: 0.03em;
+}
+
+.question {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    font-style: italic;
+    color: var(--blush);
+    line-height: 1.65;
+    margin-bottom: 44px;
+}
+
+.question strong {
+    color: var(--rose-light);
+    font-weight: 600;
+    font-style: normal;
+}
+
+/* ============================
+   DIVIDER
+============================= */
+.text-block::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rose-gold), transparent);
+    margin: 0 auto 28px;
+}
+
+/* ============================
+   BUTTONS
+============================= */
+.buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 1s 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.yes-btn, .no-btn {
+    position: relative;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-inner {
+    position: relative;
+    z-index: 2;
+    display: block;
+    padding: 14px 36px;
+}
+
+/* YES button */
+.yes-btn {
+    background: linear-gradient(135deg, #c9956c 0%, #a0634a 60%, #7a3c30 100%);
+    color: #fff;
+    box-shadow:
+        0 4px 24px rgba(201,149,108,0.5),
+        0 0 0 1px rgba(201,149,108,0.3);
+}
+
+.yes-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+    z-index: 1;
+}
+
+.yes-btn:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow:
+        0 8px 36px rgba(201,149,108,0.65),
+        0 0 0 1px rgba(201,149,108,0.5);
+}
+
+.yes-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* NO button */
+.no-btn {
+    background: transparent;
+    color: var(--text-soft);
+    border: 1px solid rgba(201,149,108,0.2);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    transition: transform 0.15s ease, opacity 0.25s ease;
+}
+
+.no-btn:hover {
+    opacity: 0.8;
+}
+
+/* ============================
+   NO COUNTER
+============================= */
+.no-counter {
+    min-height: 1.4rem;
+    margin-top: 20px;
+    font-size: 0.78rem;
+    color: rgba(201,149,108,0.55);
+    font-style: italic;
+    letter-spacing: 0.05em;
+    animation: fadeUp 1s 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ============================
+   YES SCREEN
+============================= */
+.yes-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at center, #2a0c1a 0%, #0d0509 70%);
+    animation: screenFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.yes-screen.hidden {
+    display: none;
+}
+
+@keyframes screenFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.yes-content {
+    text-align: center;
+    padding: 40px;
+    animation: yesCardIn 0.9s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes yesCardIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.94); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.yes-ring {
+    font-size: 5rem;
+    margin-bottom: 28px;
+    animation: bounceIn 0.8s 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    filter: drop-shadow(0 0 30px rgba(201,149,108,0.8));
+}
+
+@keyframes bounceIn {
+    0%   { transform: scale(0) rotate(-20deg); opacity: 0; }
+    70%  { transform: scale(1.15) rotate(5deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.yes-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    font-weight: 600;
+    color: var(--cream);
+    text-shadow: 0 0 60px rgba(201,149,108,0.4);
+    margin-bottom: 20px;
+}
+
+.yes-heading em {
+    color: var(--rose-light);
+    font-style: italic;
+}
+
+.yes-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    font-style: italic;
+    color: var(--text-soft);
+    margin-bottom: 18px;
+}
+
+.yes-love {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--rose-gold);
+    letter-spacing: 0.05em;
+}
+
+/* Floating hearts burst */
+.hearts-burst {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 200;
+}
+
+.burst-heart {
+    position: absolute;
+    font-size: var(--size);
+    animation: heartFly var(--dur) ease-out forwards;
+    opacity: 1;
+}
+
+@keyframes heartFly {
+    0%   { transform: translateY(0) scale(0.5) rotate(var(--rot)); opacity: 1; }
+    100% { transform: translateY(var(--y)) translateX(var(--x)) scale(1.3) rotate(var(--rot2)); opacity: 0; }
+}
+
+/* ============================
+   UTILITY
+============================= */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================
+   RESPONSIVE
+============================= */
+@media (max-width: 480px) {
+    .container {
+        padding: 40px 28px 48px;
+    }
+
+    .buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .yes-btn, .no-btn {
+        width: 100%;
+        max-width: 260px;
+    }
+}

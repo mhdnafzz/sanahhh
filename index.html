@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question...</title>
+    <meta name="description" content="A heartfelt proposal page.">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Floating petals canvas -->
+    <canvas id="petalCanvas"></canvas>
+
+    <!-- Starfield -->
+    <div class="stars" id="stars"></div>
+
+    <div class="container" id="mainContainer">
+
+        <!-- Ring icon -->
+        <div class="ring-wrapper">
+            <div class="ring-icon">💍</div>
+            <div class="ring-glow"></div>
+        </div>
+
+        <div class="text-block">
+            <p class="intro-text">With every heartbeat, every breath —</p>
+            <h1 class="main-heading">I've always been<br><em>in love with you.</em></h1>
+            <p class="sub-text">
+                You are my favourite place, my softest thought,<br>
+                and the reason I believe in something beautiful.
+            </p>
+            <p class="question">Will you make me the happiest person in the world<br>and <strong>marry me?</strong></p>
+        </div>
+
+        <div class="buttons" id="buttonGroup">
+            <button class="yes-btn" id="yesBtn" onclick="window.location.href='success.html'">
+                <span class="btn-inner">Yes, forever 💍</span>
+            </button>
+            <button class="no-btn" id="noBtn" onmouseover="moveButton()" ontouchstart="moveButton()">
+                <span class="btn-inner">No</span>
+            </button>
+        </div>
+
+        <p class="no-counter" id="noCounter"></p>
+    </div>
+
+    <!-- Yes screen -->
+    <div id="yesScreen" class="yes-screen hidden">
+        <div class="yes-content">
+            <div class="yes-ring">💍</div>
+            <h2 class="yes-heading">She said <em>YES!</em></h2>
+            <p class="yes-sub">You've made me the happiest person alive.</p>
+            <p class="yes-love">I love you — today, tomorrow, and every day after that. 🌹</p>
+            <div class="hearts-burst" id="heartsBurst"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
